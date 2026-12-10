@@ -60,8 +60,10 @@ SCORE_REFERENCE: Dict[str, float] = {
     "cpu.multicore_compression": 178.5,  # MB/s  (compress+decompress across all cores)
     "cpu.multicore_sort":   16.0,    # Mops/s (total items sorted per second)
     "disk.seq_write":     1297.0,    # MB/s
-    "disk.seq_read":      3944.0,    # MB/s
-    "disk.random_read":  113157.0,   # IOPS
+    # seq_read / random_read: provisional estimates. The old values (3944 MB/s,
+    # 113157 IOPS) were measured from the page cache, not the disk (issue #1).
+    "disk.seq_read":      1500.0,    # MB/s
+    "disk.random_read":    6000.0,   # IOPS (4 KB, queue depth 1)
     "disk.small_write":   22178.0,   # ops/s
     "disk.small_delete":  66301.0,   # ops/s
     "memory.write_bw":       7.15,   # GB/s

@@ -117,9 +117,9 @@ cli-benchmark --delay 32
 
 | Benchmark | Workload | Metric |
 |-----------|----------|--------|
-| `disk.seq_write` | 512 MB sequential write with fsync | MB/s |
-| `disk.seq_read` | 512 MB sequential read | MB/s |
-| `disk.random_read` | 1000 random 4 KB seeks | IOPS |
+| `disk.seq_write` | 512 MB sequential write with fsync (`F_FULLFSYNC` on macOS) | MB/s |
+| `disk.seq_read` | 512 MB sequential read, bypassing the page cache | MB/s |
+| `disk.random_read` | 1000 random 4 KB-aligned reads, bypassing the page cache | IOPS |
 | `disk.small_write` | Create 1000 × 1 KB files | ops/s |
 | `disk.small_delete` | Delete 1000 × 1 KB files | ops/s |
 
